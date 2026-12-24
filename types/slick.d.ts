@@ -45,6 +45,9 @@ declare module '$slick' {
     forget(key: string): void;
   }
 
+  /** One event from Slack's websocket, such as a new message. */
+  export type RtmEvent = { type?: string; subtype?: string; [key: string]: any };
+
   export interface SlickAPI {
     /** Aborts after the plugin stops. Use it to cancel timers and requests. */
     signal: AbortSignal;
@@ -59,6 +62,16 @@ declare module '$slick' {
     fetch(url: string, init?: { method?: string; body?: string; headers?: Record<string, string> }): Promise<{ status: number; body: string }>;
     /** Calls the Slack Web API as you. */
     userAPI<T = any>(method: string, params?: Record<string, string | Blob>, options?: { signal?: AbortSignal }): Promise<{ ok: true } & T>;
+    /** Slack's websocket. Needs 'rtm' in the plugin's `requiredAPIs`. */
+    rtm: {
+      /** Listens for events by type or subtype, or '*' for all. Returns a function that stops listening. */
+      on(type: string, listener: (event: RtmEvent) => void): () => void;
+    };
+    /** People in the workspace. Needs 'members' in the plugin's `requiredAPIs`. */
+    members: {
+      /** Your own user ID. */
+      getCurrentMemberId(): string | undefined;
+    };
     Store: new <T>(initial: T) => Store<T>;
     Cache<T>(name: string, ttlMs?: number | ((value: T) => number), maxEntries?: number): Cache<T>;
     storage: {
