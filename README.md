@@ -56,6 +56,7 @@ and Slick checks installed links for updates every few hours.
 | --- | --- | --- | --- |
 | [Club Leader Badge](plugins/ClubLeader) | Badge next to Hack Club club leaders, from the Club API | Claude Code (Claude Opus 5.5) | [Freddie](https://freddieyershon.co.uk) |
 | [Mic Guard](plugins/MicGuard) | Unmutes you again when someone else mutes you in a huddle, and says who | [Gorkie](https://github.com/techwithanirudh/gorkie) | [Jacob](https://github.com/SmartSparkCoding) |
+| [Slack Email](plugins/SlackEmail) | Shows a person's Slack email on their profile, above Phone, using Slack Extra's `/se info` | Claude Code (Claude Fable 5.2) | [Freddie](https://freddieyershon.co.uk) |
 | [Pop Out Video](plugins/PopOutVideo) | Opens a participant's huddle video in its own window you can resize | [Gorkie](https://github.com/techwithanirudh/gorkie) | [Jacob](https://github.com/SmartSparkCoding) |
 
 Every plugin is directed and tested in Slack by a person, who decides what ships.
